@@ -1,5 +1,4 @@
-
-
+```c
 #pragma warning(disable:4996)
 #include <stdio.h>
 #include <string.h>
@@ -11,7 +10,7 @@ struct StringArray {
 	int count;
 };
 
-void FreeStringArray(StringArray* psa) {			// 동적 할당 풀기
+void FreeStringArray(StringArray* psa) {
 	for (int i = 0; i < psa->count; i++)
 		free(psa->s[i]);
 }
@@ -26,7 +25,7 @@ void InputBuffer(char* buf, int size) {
 	gets_s(buf, size);
 }
 
-int IsExit(const char* buf) {			// 왜 const 넣어야함?????????? 왜??????¿¿¿¿¿¿¿¿¿¿¿
+int IsExit(const char* buf) {
 	return strcmp("exit", buf) == 0;
 
 }
@@ -88,8 +87,10 @@ int main() {
 			break;
 		}
 		case'4':
+			PrintStringArray(&sa);
 			printf("삭제할 인덱스 입력: \n");
 			num = _getch() - '0';
+			printf("제거된 인덱스 : %d", num);
 			DeleteStringArray(&sa, num);
 
 			break;
@@ -108,3 +109,4 @@ int main() {
 	//PrintStringArray(&sa);
 	FreeStringArray(&sa);
 }
+```
