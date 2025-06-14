@@ -1,6 +1,4 @@
 ```c
-
-
 #pragma warning(disable:4996)
 #include <stdio.h>
 #include <string.h>
@@ -83,7 +81,7 @@ int main() {
 		case'3':
 		{
 			char buf[1000];
-			printf("검색: ");	
+			printf("검색: ");
 			InputBuffer(buf, 1000);
 			FindStringArray(&sa, buf);
 			break;
@@ -94,6 +92,7 @@ int main() {
 			FindStringArray(&sa, buf);
 			printf("삭제할 인덱스 입력: \n");
 			num = _getch() - '0';
+			printf("제거된 인덱스: %d\n", num);
 			DeleteStringArray(&sa, num);
 
 			break;
@@ -112,5 +111,6 @@ int main() {
 	//PrintStringArray(&sa);
 	FreeStringArray(&sa);
 }
+
 
 ```
